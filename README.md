@@ -45,3 +45,7 @@ GitHub の「Actions」→「Update feed (monthly)」→「Run workflow」で、
 ```
 python -m pytest -q
 ```
+
+## サイト側のウィジェット
+
+`jimdo-widgets/` に、Jimdo へ入れてある3つのウィジェットの控えがあります。`feed.json` が読めない時は、ウィジェットに内蔵した6件を表示します。

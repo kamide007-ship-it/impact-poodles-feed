@@ -32,10 +32,13 @@ IMPACT POODLES（https://www.impactpoodles.com）の3ページに出す、Instag
 
 | 名前 | 中身 | 必須 |
 |---|---|---|
-| `IG_ACCESS_TOKEN` | Instagram の長期アクセストークン | はい |
-| `GH_PAT` | Secrets を書き換えられる GitHub の鍵 | 鍵の文字が変わる時だけ |
+| `IG_ACCESS_TOKEN` | Meta のアプリ「Impact Poodles Feed」で出した鍵（アクセストークン） | はい |
 
-鍵の期限は60日です。毎月1日と15日に、自動で期限を延ばします。鍵はログに出しません。
+Meta の新しいアプリは「統合ログイン（Unified login）」で鍵を出します。この鍵はシステムユーザーの鍵で、期限がありません。そのため、期限を延ばす処理は置いていません。
+
+鍵に付けている権限は `instagram_basic`（投稿を読むだけ）の1つです。鍵はログに出しません。
+
+Instagram アカウントの ID は自動で探します。見つからない時は、リポジトリの Variables に `IG_USER_ID` を入れると、その ID を使います。
 
 ## 手で動かす
 

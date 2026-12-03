@@ -71,8 +71,10 @@ def main() -> int:
         return 2
     rules = load_json(RULES_PATH)
     previous = load_json(FEED_PATH) if FEED_PATH.exists() else {}
+    account_id = os.environ.get("IG_USER_ID", "").strip()
+    username = os.environ.get("IG_USERNAME", "").strip()
     try:
-        posts = ig.fetch_media(token)
+        posts = ig.fetch_media(token, account_id=account_id, username=username)
     except ig.InstagramError as err:
         print(f"ERROR: Instagram の読み込みに失敗しました: {err}", file=sys.stderr)
         return 1

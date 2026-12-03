@@ -58,3 +58,22 @@ def test_make_title_and_time():
     assert cl.make_title("") == "Instagram"
     assert len(cl.make_title("あ" * 60)) == 22
     assert cl.parse_time("2026-12-01T03:04:05+0000").year == 2026
+
+
+@pytest.mark.parametrize("caption,expected", [
+    ("子犬が生まれました。元気です。", ["puppy"]),
+    ("うちの犬舎の女の子です。", ["girls"]),
+    ("IMPACT JP ALPINISTA シルバー、女の子。", ["girls"]),
+])
+def test_words_hit_without_poodle_tag(caption, expected):
+    """「子犬」「女の子」は、プードルのタグが無くても犬の言葉があれば当たる。"""
+    assert cl.classify(caption, RECENT, NOW, RULES) == expected
+
+
+@pytest.mark.parametrize("caption", [
+    "能力も高い女の子です。左前肢の蹄に痛み。オープンクラス。",
+    "今日は女の子の話。",
+])
+def test_girl_word_alone_is_not_enough(caption):
+    """馬の投稿や、犬の言葉が無い「女の子」は入れない。"""
+    assert cl.classify(caption, RECENT, NOW, RULES) == []

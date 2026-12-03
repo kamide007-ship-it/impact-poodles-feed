@@ -1,0 +1,47 @@
+# impact-poodles-feed
+
+IMPACT POODLES（https://www.impactpoodles.com）の3ページに出す、Instagram の抜粋リストです。
+
+月に1回、Instagram の投稿を読みます。子犬・ショー・女の子に振り分けて `feed.json` を作り直します。サイトのウィジェットは、このファイルを読んで表示します。
+
+## しくみ
+
+1. GitHub Actions が、毎月1日（日本時間の未明）に動きます。
+2. `feed_builder/build.py` が Instagram の公式 API から投稿を取ります。
+3. `rules.json` の決まりで振り分け、新しい順に6件ずつ選びます。
+4. `feed.json` を保存します。サイトは次の表示から新しい内容になります。
+
+## 振り分けの決まり
+
+| タグ | 入るページ |
+|---|---|
+| `#impactpuppy` | Puppy |
+| `#impactshow` | Dog Show |
+| `#impactgirl` | Bitch Dogs |
+| `#nosite` | どこにも出さない |
+
+タグが無い投稿は、説明文の言葉で判定します。言葉は `rules.json` で変えられます。
+
+- 「プードル」の言葉かタグが無い投稿は対象外です。
+- 馬の投稿と、ご家族の投稿は対象外です。
+- 子犬は、直近6か月の投稿だけを出します。
+- 見つかった数が3件より少ない分類は、前回の内容を残します。
+
+## 鍵（Secrets）
+
+| 名前 | 中身 | 必須 |
+|---|---|---|
+| `IG_ACCESS_TOKEN` | Instagram の長期アクセストークン | はい |
+| `GH_PAT` | Secrets を書き換えられる GitHub の鍵 | 鍵の文字が変わる時だけ |
+
+鍵の期限は60日です。毎月1日と15日に、自動で期限を延ばします。鍵はログに出しません。
+
+## 手で動かす
+
+GitHub の「Actions」→「Update feed (monthly)」→「Run workflow」で、今すぐ更新できます。
+
+## テスト
+
+```
+python -m pytest -q
+```

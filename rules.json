@@ -1,0 +1,98 @@
+{
+  "max_items": 6,
+  "min_items_to_replace": 3,
+  "puppy_max_age_days": 183,
+  "exclude_tags": [
+    "#nosite"
+  ],
+  "dog_words": [
+    "プードル",
+    "poodle",
+    "#impactpuppy",
+    "#impactshow",
+    "#impactgirl"
+  ],
+  "horse_words": [
+    "競走馬",
+    "調教",
+    "厩舎",
+    "スタリオン",
+    "馬主",
+    "出資",
+    "追い切り",
+    "牧場",
+    "ファーム"
+  ],
+  "family_words": [
+    "長女",
+    "次女",
+    "三女",
+    "3女",
+    "自由研究"
+  ],
+  "categories": {
+    "puppy": {
+      "tags": [
+        "#impactpuppy"
+      ],
+      "patterns": [
+        "子犬",
+        "仔犬",
+        "こっこ",
+        "子っこ",
+        "子供たち",
+        "生まれ",
+        "産まれ",
+        "出産",
+        "離乳",
+        "生後\\s*[0-9０-９][0-9０-９\\-〜~]*\\s*(日|週)",
+        "オーナー(さん|様)募集"
+      ],
+      "block_patterns": [
+        "パピークラス",
+        "ベビークラス",
+        "ジュニアクラス",
+        "生後\\s*[0-9０-９]+\\s*(ヵ月|ヶ月|か月|カ月)"
+      ]
+    },
+    "show": {
+      "tags": [
+        "#impactshow"
+      ],
+      "patterns": [
+        "ドッグショー",
+        "ショー",
+        "WDS",
+        "World Dog Show",
+        "BOB",
+        "BIS",
+        "BOS",
+        "チャンピオン",
+        "ウィナー",
+        "ウイナー",
+        "Winner",
+        "クラブ展",
+        "ベビークラス",
+        "パピークラス",
+        "ジュニアクラス",
+        "Crufts",
+        "クラフト"
+      ],
+      "block_patterns": []
+    },
+    "girls": {
+      "tags": [
+        "#impactgirl"
+      ],
+      "patterns": [
+        "女の子",
+        "ジュニアメス",
+        "メス犬",
+        "[ァ-ヶー]{2,}の娘"
+      ],
+      "block_patterns": [
+        "里親"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+name: Update feed (monthly)
+
+on:
+  schedule:
+    # 毎月 28〜31日 18:23 UTC に起動し、日本時間で「1日」の時だけ実行する
+    - cron: "23 18 28-31 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 日本時間で1日かを確かめる
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Asia/Tokyo date +%d)" = "01" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          python-version: "3.12"
+      - name: テスト
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          pip install --quiet pytest
+          python -m pytest -q
+      - name: Instagram を読んで feed.json を作り直す
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python -m feed_builder.build
+      - name: 変更を保存する
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          git diff --cached --quiet || git commit -m "chore: update feed.json"
+          git push
